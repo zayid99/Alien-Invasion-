@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Moon Clone Factory</title>
+<meta name="claude:search" content="A 3D tycoon game about a little gray alien running a clone factory inside a hollow moon. Carry cows from the beam to the vat, load clones into rockets, hire helpers, automate rooms and take over cities on Earth. Bright toy-like look, one stick or WASD.">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud" hidden>
+  <div id="wallet"><div class="chip" id="coins"><i></i><b>0</b></div><div class="chip" id="gems" hidden><i></i><b>0</b></div></div>
+  <div id="top">
+    <div id="city"><i></i><div><span id="city-name"></span><div class="bar"><u></u></div></div></div>
+    <div id="goal"><i></i><div><span id="goal-text"></span><div class="bar" id="goal-bar"><u></u></div></div></div>
+    <div id="rush" hidden><i></i><span></span></div>
+    <div id="boost" hidden></div>
+  </div>
+  <div id="side"><button id="sound" class="round" aria-label="Sound"></button><button id="gift" class="round" aria-label="Daily gift" hidden></button></div>
+</div>
+<div id="joy" hidden><u></u></div>
+<div id="hand" hidden><div class="ring"></div><svg viewBox="0 0 64 64"><path d="M25 34V14a5 5 0 0 1 10 0v16l13 3a7 7 0 0 1 5.5 8l-2 11a9 9 0 0 1-9 7.5H30a9 9 0 0 1-7.5-4L12 41a4.6 4.6 0 0 1 7-6z" fill="#fff" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/></svg><span></span></div>
+<div id="start" hidden></div>
+<div id="cards" hidden></div>
+<div id="banner"></div>
+<div id="floats"></div>
+<div id="modal" hidden><div class="sheet"></div></div>
+<div id="load"><div class="spin"></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -5,22 +5,23 @@ import type { Item } from './data';
 const PI = Math.PI;
 /** A small alien head: used by the player, the helpers and every clone. */
 function head(k: Kit, y: number, s: number, z = 0, skin = C.skin) {
-  k.add(sph(0.55 * s, 22, 18), skin, { p: [0, y, z], s: [1.12, 0.98, 0.98] }); k.add(sph(0.36 * s), skin, { p: [0, y - 0.24 * s, z + 0.1 * s], s: [1.05, 0.8, 1] });
+  const lo = s < 0.8;   // clones are small and many: fewer triangles
+  k.add(sph(0.55 * s, lo ? 14 : 22, lo ? 10 : 18), skin, { p: [0, y, z], s: [1.12, 0.98, 0.98] }); k.add(sph(0.36 * s, lo ? 8 : 16, lo ? 6 : 12), skin, { p: [0, y - 0.24 * s, z + 0.1 * s], s: [1.05, 0.8, 1] });
   for (const x of [-1, 1]) {
-    k.add(sph(0.21 * s, 16, 14), 0x15102e, { p: [x * 0.25 * s, y - 0.02 * s, z + 0.41 * s], r: [0, x * 0.35, x * 0.5], s: [0.82, 1.18, 0.62] });
-    k.add(sph(0.06 * s, 8, 8), 0xffffff, { p: [x * 0.25 * s + 0.05 * s, y + 0.09 * s, z + 0.54 * s], m: 'glow' });
+    k.add(sph(0.21 * s, lo ? 8 : 16, lo ? 8 : 14), 0x15102e, { p: [x * 0.25 * s, y - 0.02 * s, z + 0.41 * s], r: [0, x * 0.35, x * 0.5], s: [0.82, 1.18, 0.62] });
+    k.add(sph(0.06 * s, 5, 4), 0xffffff, { p: [x * 0.25 * s + 0.05 * s, y + 0.09 * s, z + 0.54 * s], m: 'glow' });
   }
-  k.add(tor(0.1 * s, 0.022 * s, 6, 10, PI), 0x4c5670, { p: [0, y - 0.28 * s, z + 0.44 * s], r: [0.35, 0, PI] });
+  k.add(tor(0.1 * s, 0.022 * s, 4, lo ? 5 : 10, PI), 0x4c5670, { p: [0, y - 0.28 * s, z + 0.44 * s], r: [0.35, 0, PI] });
 }
 const ITEM: Record<Item, (k: Kit) => void> = {
   cow: k => {
-    k.add(rb(0.84, 0.4, 0.5, 0.18, 3), C.white, { p: [0, 0.33, 0] }); k.add(rb(0.32, 0.32, 0.36, 0.12, 3), C.white, { p: [0.5, 0.44, 0] }); k.add(rb(0.16, 0.18, 0.3, 0.07), C.pink, { p: [0.67, 0.38, 0] });
-    k.add(sph(0.16, 10, 8), C.ink, { p: [-0.14, 0.5, 0.12], s: [1.2, 0.5, 1] }); k.add(sph(0.14, 10, 8), C.ink, { p: [0.12, 0.34, -0.21], s: [1.1, 1, 0.5] }); k.add(sph(0.13, 10, 8), C.ink, { p: [-0.28, 0.3, 0.22], s: [1, 1, 0.45] });
-    for (const z of [-1, 1]) { k.add(sph(0.04, 6, 6), C.ink, { p: [0.63, 0.52, z * 0.13] }); k.add(sph(0.08, 8, 6), C.pink, { p: [0.44, 0.58, z * 0.2], s: [0.7, 0.6, 1.2] }); for (const x of [-0.28, 0.28]) k.add(cyl(0.075, 0.085, 0.2, 8), C.ink, { p: [x, 0.1, z * 0.15] }); }
+    k.add(rb(0.84, 0.4, 0.5, 0.18), C.white, { p: [0, 0.33, 0] }); k.add(rb(0.32, 0.32, 0.36, 0.12), C.white, { p: [0.5, 0.44, 0] }); k.add(rb(0.16, 0.18, 0.3, 0.07), C.pink, { p: [0.67, 0.38, 0] });
+    k.add(sph(0.16, 8, 6), C.ink, { p: [-0.14, 0.5, 0.12], s: [1.2, 0.5, 1] }); k.add(sph(0.14, 8, 6), C.ink, { p: [0.12, 0.34, -0.21], s: [1.1, 1, 0.5] }); k.add(sph(0.13, 8, 6), C.ink, { p: [-0.28, 0.3, 0.22], s: [1, 1, 0.45] });
+    for (const z of [-1, 1]) { k.add(sph(0.04, 5, 4), C.ink, { p: [0.63, 0.52, z * 0.13] }); k.add(sph(0.08, 6, 5), C.pink, { p: [0.44, 0.58, z * 0.2], s: [0.7, 0.6, 1.2] }); for (const x of [-0.28, 0.28]) k.add(cyl(0.075, 0.085, 0.2, 7), C.ink, { p: [x, 0.1, z * 0.15] }); }
   },
   clone: k => { k.add(cap(0.17, 0.12, 10), C.mint, { p: [0, 0.24, 0] }); k.add(cyl(0.2, 0.2, 0.05, 14), C.teal, { p: [0, 0.22, 0] }); head(k, 0.58, 0.52); },
   car: k => {
-    k.add(rb(0.95, 0.24, 0.52, 0.1, 3), C.coral, { p: [0, 0.22, 0] }); k.add(rb(0.5, 0.22, 0.44, 0.09, 3), C.white, { p: [-0.04, 0.4, 0] }); k.add(rb(0.53, 0.13, 0.36, 0.05), C.ink, { p: [-0.04, 0.4, 0] }); k.add(rb(0.38, 0.13, 0.47, 0.05), C.ink, { p: [-0.04, 0.4, 0] });
+    k.add(rb(0.95, 0.24, 0.52, 0.1), C.coral, { p: [0, 0.22, 0] }); k.add(rb(0.5, 0.22, 0.44, 0.09), C.white, { p: [-0.04, 0.4, 0] }); k.add(rb(0.53, 0.13, 0.36, 0.05), C.ink, { p: [-0.04, 0.4, 0] }); k.add(rb(0.38, 0.13, 0.47, 0.05), C.ink, { p: [-0.04, 0.4, 0] });
     for (const x of [-0.28, 0.28]) for (const z of [-0.25, 0.25]) k.add(cyl(0.12, 0.12, 0.09, 12), C.ink, { p: [x, 0.12, z], r: [PI / 2, 0, 0] }); for (const z of [-0.16, 0.16]) k.add(sph(0.05, 8, 6), C.sun, { p: [0.47, 0.24, z] });
   },
   ship: k => {
@@ -45,7 +46,7 @@ export const coinGeo = () => kit(k => { k.add(puck(0.3, 0.12, 0.05, 20), C.gold)
 export interface Rig { root: THREE.Group; body: THREE.Group; head: THREE.Group; legs: THREE.Group[]; arms: THREE.Group[] }
 export function alien(suit: number, trim: number, hat = false): Rig {
   const root = new THREE.Group(), body = kit(k => { k.add(cap(0.34, 0.26, 18), suit, { p: [0, 0.82, 0] }); k.add(tor(0.33, 0.055, 8, 24), trim, { p: [0, 0.72, 0], r: [PI / 2, 0, 0] }); k.add(rb(0.44, 0.44, 0.22, 0.1, 3), trim, { p: [0, 0.92, -0.33] }); k.add(sph(0.075, 10, 8), C.sun, { p: [0, 0.94, 0.33] }); }).build();
-  const hd = kit(k => { head(k, 0, 1); if (hat) { k.add(new THREE.SphereGeometry(0.6, 20, 10, 0, PI * 2, 0, PI / 2), C.sun, { p: [0, 0.12, 0], s: [1.05, 0.85, 1] }); k.add(puck(0.7, 0.08, 0.04, 26), C.sun, { p: [0, 0.14, 0.08] }); k.add(rb(0.14, 0.1, 1, 0.04), C.white, { p: [0, 0.6, 0] }); } }).build(); hd.position.y = 1.52;
+  const hd = kit(k => { head(k, 0, 1); if (hat) { k.add(new THREE.SphereGeometry(0.4, 18, 9, 0, PI * 2, 0, PI / 2), C.orange, { p: [0, 0.36, -0.08], r: [-0.18, 0, 0], s: [1, 0.85, 1] }); k.add(puck(0.47, 0.07, 0.03, 22), C.orange, { p: [0, 0.37, -0.05], r: [-0.18, 0, 0] }); k.add(rb(0.12, 0.08, 0.6, 0.03), C.white, { p: [0, 0.69, -0.13], r: [-0.18, 0, 0] }); } }).build(); hd.position.y = 1.52;
   const limb = (g: THREE.BufferGeometry, c: number, foot: boolean) => kit(k => { k.add(g, c, { p: [0, -0.17, 0] }); if (foot) k.add(sph(0.16, 12, 10), trim, { p: [0, -0.36, 0.06], s: [0.95, 0.7, 1.3] }); else k.add(sph(0.11, 10, 8), C.skin, { p: [0, -0.36, 0] }); }).build();
   const legs = [-1, 1].map(s => { const g = limb(cap(0.13, 0.16, 10), suit, true); g.position.set(s * 0.17, 0.5, 0); return g; }), arms = [-1, 1].map(s => { const g = limb(cap(0.09, 0.2, 10), suit, false); g.position.set(s * 0.4, 1.04, 0); g.rotation.z = s * 0.35; return g; });
   root.add(body, hd, ...legs, ...arms); return { root, body, head: hd, legs, arms };
@@ -89,7 +90,7 @@ export const drone = () => kit(k => { k.add(sph(0.42, 18, 14), C.white, { s: [1.
 export const crate = () => kit(k => { k.add(rb(1.15, 1, 1.15, 0.14, 3), C.pink, { p: [0, 0, 0] }); k.add(rb(0.26, 1.04, 1.19, 0.05), C.white); k.add(rb(1.19, 1.04, 0.26, 0.05), C.white); for (const s of [-1, 1]) k.add(tor(0.2, 0.08, 8, 16), C.sun, { p: [s * 0.2, 0.64, 0], r: [0, 0, 0] }); }).build();
 export const chute = () => kit(k => { k.add(new THREE.SphereGeometry(1.3, 20, 10, 0, PI * 2, 0, PI / 2), C.sun, { p: [0, 1.6, 0], s: [1, 0.75, 1] }); for (const x of [-1, 1]) for (const z of [-1, 1]) k.add(cap(0.03, 1.5, 6), C.white, { p: [x * 0.55, 1, z * 0.55], r: [z * 0.42, 0, -x * 0.42] }); }).build();
 export const goldCow = () => { const g = kit(ITEM.cow).geo(), a = g.attributes.color as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { const l = a.getX(i) * 0.5 + a.getY(i) * 0.5; a.setXYZ(i, 0.35 + 0.65 * l, 0.16 + 0.42 * l, 0.02); } const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.35, emissive: 0xff9a00, emissiveIntensity: 0.25 })); m.castShadow = true; m.scale.setScalar(1.75); const r = new THREE.Group(); m.rotation.y = -PI / 2; r.add(m); return r; };
-export const arrow3d = () => kit(k => { k.add(cone(0.52, 0.7, 4), C.sun, { p: [0, 0, 0], r: [PI, PI / 4, 0] }); k.add(rb(0.36, 0.62, 0.36, 0.08), C.sun, { p: [0, 0.6, 0] }); }).build();
+export const arrow3d = () => kit(k => { for (const [g, c, z] of [[0.17, 0xffffff, 0], [0, C.hot, 0.09]]) { const s = new THREE.Shape(), w = 0.62 + g * 1.3, b = 0.26 + g; s.moveTo(0, -0.62 - g * 1.5); s.lineTo(w, 0.12 + g); s.lineTo(b, 0.12 + g); s.lineTo(b, 0.8 + g); s.lineTo(-b, 0.8 + g); s.lineTo(-b, 0.12 + g); s.lineTo(-w, 0.12 + g); s.closePath(); k.add(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false }), c, { p: [0, 0, z], m: 'glow' }); } }).build(false);
 
 // ---- decoration, one list per room
 export function props(r: number): THREE.Group {

@@ -296,6 +296,7 @@ function take(c: Carrier, s: Stack, reach: number, cap: number, tray: number) {
 // ---- moving
 export function blocked(p: V, rad = 0.55) {
   const R = Math.hypot(p.x, p.z), lim = MOON_R - 1.6; if (R > lim) { p.x *= lim / R; p.z *= lim / R; }
+  const mx = SOON_AT[0] + HALF.x + 0.6, mz = SOON_AT[1] + HALF.z + 0.6; p.x = Math.max(-mx, Math.min(mx, p.x)); p.z = Math.max(-mz, Math.min(mz, p.z));   // never out onto the moon's edge
   const box = (x: number, z: number, hx: number, hz: number) => {
     const dx = p.x - x, dz = p.z - z, ox = hx + rad - Math.abs(dx), oz = hz + rad - Math.abs(dz);
     if (ox > 0 && oz > 0) { if (ox < oz) p.x += Math.sign(dx) * ox; else p.z += Math.sign(dz) * oz; }
@@ -355,7 +356,7 @@ function work(): Goal {
   return { text: 'Conquer Earth', icon: 'pod', at: null, k: -1 };
 }
 export function goal(): Goal {
-  if (startLeft() && S.t < 16 && !S.launches) return { text: 'Power up!', icon: 'beam', at: null, k: -1 };
+  if (startLeft() && S.t < 16 && !S.launches) return { text: 'Spend your coins', icon: 'beam', at: null, k: -1 };
   const g = runners.find(r => r.kind !== 'rain'); if (g) return { text: g.kind === 'golden' ? 'Catch the golden cow!' : 'Open the gift!', icon: 'gift', at: [g.p.x, g.p.z], k: -1 };
   const p = nextPad(), w = work(); if (!p) return w;
   const cost = padCost(p), have = S.coins + (S.paid[p.id] || 0), k = Math.min(1, have / cost);

@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 export const C = {
   white: 0xfffaf2, cream: 0xffeccc, ink: 0x2a2350, coral: 0xff6a55, red: 0xf0443e, orange: 0xff9a3c, sun: 0xffd23f, lime: 0x9be03f, grass: 0x3fc36b, mint: 0x8ff0c8,
-  teal: 0x21c4c0, sky: 0x57c3ff, blue: 0x3d7bff, violet: 0x8c62ff, pink: 0xff8fc0, skin: 0xb8c6d9, steel: 0x9aa6c2, dark: 0x4a4a78, rock: 0xe9dfd6, rock2: 0xd2c3bd, gold: 0xffc52e, brown: 0xa8683f,
+  teal: 0x21c4c0, sky: 0x57c3ff, blue: 0x3d7bff, violet: 0x8c62ff, pink: 0xff8fc0, skin: 0xb8c6d9, steel: 0x9aa6c2, dark: 0x4a4a78, rock: 0xe9dfd6, rock2: 0xd2c3bd, gold: 0xffc52e, brown: 0xa8683f, hot: 0xff3d7f,
 };
 export const SOLID = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.48, metalness: 0 });
 export const GLOW = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
